@@ -48,3 +48,8 @@ bin/
 coverage/
 *.exec
 
+# Docker
+.dockerignore
+docker-compose.yml
+Dockerfile
+

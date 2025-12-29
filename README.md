@@ -1,6 +1,7 @@
 # Gradle CRUD Project
 
-A simple RESTful CRUD (Create, Read, Update, Delete) application built with Java, Gradle, and Spring Boot. This project provides a complete Book management API with comprehensive test coverage.
+A simple RESTful CRUD (Create, Read, Update, Delete) application built with Java, Gradle, and Spring Boot. This project
+provides a complete Book management API with comprehensive test coverage.
 
 ## Table of Contents
 
@@ -12,6 +13,8 @@ A simple RESTful CRUD (Create, Read, Update, Delete) application built with Java
 - [Running Tests](#running-tests)
 - [Code Coverage](#code-coverage)
 - [Build and Run](#build-and-run)
+    - [Docker Commands](#docker-commands)
+    - [Gradle Commands](#gradle-commands)
 - [Configuration](#configuration)
 - [Technologies Used](#technologies-used)
 
@@ -75,7 +78,15 @@ gradle-crud-project/
 └── README.md                                   # This file
 ```
 
-## Getting Started
+### Quick Start with Docker
+
+```bash
+docker-compose up --build
+```
+
+The application will be available at `http://localhost:8081`.
+
+### Local Development Setup
 
 ### 1. Clone the Repository
 
@@ -87,11 +98,13 @@ cd gradle-crud-project
 ### 2. Build the Project
 
 Using Makefile:
+
 ```bash
 make build
 ```
 
 Or using Gradle directly:
+
 ```bash
 ./gradlew build -x test
 ```
@@ -99,11 +112,13 @@ Or using Gradle directly:
 ### 3. Run the Application
 
 Using Makefile:
+
 ```bash
 make run
 ```
 
 Or using Gradle directly:
+
 ```bash
 ./gradlew bootRun
 ```
@@ -113,6 +128,7 @@ The application will start on `http://localhost:8080`
 ### 4. Access H2 Console (Optional)
 
 For database inspection during development:
+
 - URL: `http://localhost:8080/h2-console`
 - JDBC URL: `jdbc:h2:mem:testdb`
 - Username: `sa`
@@ -127,6 +143,7 @@ All endpoints are prefixed with `/api/books`
 **GET** `/api/books`
 
 **Response:**
+
 ```json
 {
   "books": [
@@ -149,6 +166,7 @@ All endpoints are prefixed with `/api/books`
 **GET** `/api/books/{id}`
 
 **Response (200 OK):**
+
 ```json
 {
   "id": 1,
@@ -163,6 +181,7 @@ All endpoints are prefixed with `/api/books`
 ```
 
 **Response (404 Not Found):**
+
 ```json
 {
   "error": "Book not found"
@@ -174,6 +193,7 @@ All endpoints are prefixed with `/api/books`
 **POST** `/api/books`
 
 **Request Body:**
+
 ```json
 {
   "title": "1984",
@@ -185,6 +205,7 @@ All endpoints are prefixed with `/api/books`
 ```
 
 **Response (201 Created):**
+
 ```json
 {
   "id": 2,
@@ -199,6 +220,7 @@ All endpoints are prefixed with `/api/books`
 ```
 
 **Response (400 Bad Request):**
+
 ```json
 {
   "error": "Book with ISBN 9780451524935 already exists"
@@ -210,6 +232,7 @@ All endpoints are prefixed with `/api/books`
 **PUT** `/api/books/{id}`
 
 **Request Body:**
+
 ```json
 {
   "title": "1984 (Updated)",
@@ -221,6 +244,7 @@ All endpoints are prefixed with `/api/books`
 ```
 
 **Response (200 OK):**
+
 ```json
 {
   "id": 2,
@@ -239,6 +263,7 @@ All endpoints are prefixed with `/api/books`
 **DELETE** `/api/books/{id}`
 
 **Response (204 No Content):**
+
 ```json
 {
   "message": "Book deleted successfully"
@@ -250,11 +275,13 @@ All endpoints are prefixed with `/api/books`
 ### Run All Tests
 
 Using Makefile:
+
 ```bash
 make test
 ```
 
 Or using Gradle directly:
+
 ```bash
 ./gradlew test
 ```
@@ -270,22 +297,26 @@ Or using Gradle directly:
 ### Generate Coverage Report
 
 Using Makefile:
+
 ```bash
 make coverage
 ```
 
 Or using Gradle directly:
+
 ```bash
 ./gradlew test jacocoTestReport
 ```
 
 This will generate:
+
 - **XML Report** (SonarQube format): `build/reports/jacoco/test/jacoco.xml`
 - **HTML Report**: `build/reports/jacoco/test/html/index.html`
 
 ### View Coverage Report
 
 Open the HTML report in your browser:
+
 ```bash
 # On Linux/Mac
 xdg-open build/reports/jacoco/test/html/index.html
@@ -294,22 +325,23 @@ xdg-open build/reports/jacoco/test/html/index.html
 ```
 
 The coverage report includes:
+
 - Line coverage
 - Branch coverage
 - Method coverage
 - Class coverage
 
-## Build and Run
-
-### Available Makefile Commands
+### Docker Commands
 
 ```bash
-make help      # Show all available commands
-make build     # Build the project
-make test      # Run tests
-make coverage  # Generate coverage reports
-make run       # Run the application
-make clean     # Clean build artifacts
+# Build and start
+docker-compose up --build
+
+# Start in background
+docker-compose up -d
+
+# Stop containers
+docker-compose down
 ```
 
 ### Gradle Commands
@@ -340,16 +372,13 @@ The application configuration is located in `src/main/resources/application.prop
 ```properties
 # Server Configuration
 server.port=8080
-
 # Database Configuration (H2 In-Memory)
 spring.datasource.url=jdbc:h2:mem:testdb
 spring.datasource.username=sa
 spring.datasource.password=
-
 # JPA Configuration
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
-
 # H2 Console
 spring.h2.console.enabled=true
 spring.h2.console.path=/h2-console
@@ -357,7 +386,8 @@ spring.h2.console.path=/h2-console
 
 ### Changing Database
 
-To use a different database (e.g., PostgreSQL, MySQL), update the dependencies in `build.gradle` and modify `application.properties` accordingly.
+To use a different database (e.g., PostgreSQL, MySQL), update the dependencies in `build.gradle` and modify
+`application.properties` accordingly.
 
 ## Technologies Used
 
